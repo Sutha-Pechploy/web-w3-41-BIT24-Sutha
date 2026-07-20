@@ -83,12 +83,14 @@
         include "action/connect.php";
 
         //.    ดึง ทั้งหมด จากตาราง เมนู
-        $sql = "SELECT * FROM menus";
+        $sql = "SELECT * FROM menu";
         //ตัวแปร  ที่สั่งคิวรี่ทำงาน ดึงจากที่อยู่ฐานข้อมูล
         $result = mysqli_query($con, $sql);
         // ทดสอบว่าเก็บข้อมูลอะไรไว้
         //var_dump($result);
     ?>
+    
+    <a href="manage_menu.php">จัดการเมนู</a>
 
     <table>
         <thead>
@@ -102,17 +104,17 @@
         </thead>
         <tbody>
             <?php
-                foreach($result as $menus){
+                foreach($result as $menu){
                     ?>
                     <tr>
-                        <td><?=$menus["menu_id"]?></td>
-                        <td><?=$menus["menu_nane"]?></td> 
-                        <td><?=$menus["menu_price"]?></td>
+                        <td><?=$menu["menu_id"]?></td>
+                        <td><?=$menu["menu_name"]?></td> 
+                        <td><?=$menu["menu_price"]?></td>
                         <td>
-                            <img src="<?=$menus["menu_image"]?>" alt="" class="menu-thumb">                      
+                            <img src="<?=$menu["menu_image"]?>" alt="" class="menu-thumb">                      
                         </td>
                         <td>
-                            <span class="type-badge"><?=$menus["type_id"]?></span>
+                            <span class="type-badge"><?=$menu["type_id"]?></span>
                         </td>
                     </tr>
                     <?php
