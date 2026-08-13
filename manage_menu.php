@@ -110,6 +110,16 @@
             background-color: #e74c3c;
             color: #fff;
         }
+
+        /* --- เพิ่มเติม: สไตล์ส่วน Footer --- */
+        footer {
+            margin-top: 40px;
+            padding: 20px 0;
+            text-align: center;
+            color: #888;
+            font-size: 0.9rem;
+            border-top: 1px solid #e0e0e0;
+        }
     </style>
 </head>
 <body>
@@ -170,6 +180,11 @@ foreach($result as $menu){
 ?>
 </tbody>
 </table>
+
+    <!-- เพิ่ม Footer แสดงผลด้วย PHP -->
+    <footer>
+        <p><?php echo "SUTHA KFC"; ?></p>
+    </footer>
 
 </body>
 </html>

@@ -178,6 +178,9 @@
             </table>
         </div>
     </div>
-
+    <!-- เพิ่ม Footer แสดงผลด้วย PHP -->
+    <footer>
+        <p><?php echo "SUTHA KFC"; ?></p>
+    </footer>
 </body>
 </html>
