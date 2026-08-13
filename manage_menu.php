@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Document</title>
+<title>จัดการเมนู</title>
 <style>
         /* สไตล์มินิมอล คลีนๆ */
         body {
@@ -67,6 +67,49 @@
             color: #666;
             display: inline-block;
         }
+
+        /* --- เพิ่มเติม: ตกแต่งปุ่มต่างๆ ให้ดูมินิมอล --- */
+        a {
+            text-decoration: none;
+        }
+
+        .btn-add {
+            display: inline-block;
+            background-color: #2c3e50;
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .btn-add:hover {
+            background-color: #1a252f;
+        }
+
+        .btn-action {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            margin-right: 4px;
+            transition: opacity 0.3s;
+        }
+
+        .btn-action:hover {
+            opacity: 0.8;
+        }
+
+        .btn-edit {
+            background-color: #f39c12;
+            color: #fff;
+        }
+
+        .btn-delete {
+            background-color: #e74c3c;
+            color: #fff;
+        }
     </style>
 </head>
 <body>
@@ -82,44 +125,50 @@ $sql = "SELECT * FROM menu";
 $result = mysqli_query($con, $sql);
 ?>
 
-<a href="add_menu.php">เพิ่มเมนู</a>
+<a href="add_menu.php" class="btn-add">+ เพิ่มเมนู</a>
 
-<table border=1>
+<table>
 <thead>
-<th>รหัสเมนู</th>
-<th>ชื่อเมนู</th>
-<th>ราคา</th>
-<th>ภาพ</th>
-<th>ประเภท</th>
-<th>จัดการ</th>
+<tr>
+    <th>รหัสเมนู</th>
+    <th>ชื่อเมนู</th>
+    <th>ราคา</th>
+    <th>ภาพ</th>
+    <th>ประเภท</th>
+    <th>จัดการ</th>
+</tr>
 </thead>
 
+<tbody>
 <?php
 foreach($result as $menu){
 ?>
 <tr>
-<td><?= $menu["menu_id"] ?></td>
-<td><?= $menu["menu_name"] ?></td>
-<td><?= $menu["menu_price"] ?></td>
-<td>
-<img
-src="<?= $menu["menu_image"] ?>"
-alt=""
-style="width:200px"
->
-</td>
-<td><?= $menu["type_id"] ?></td>
-<td>
-    <!--แก้ไข -->
-    <a href="edit_menu.php?id=<?= $menu["menu_id"] ?>">แก้ไข</a>
-    <!-- ลบ -->
-    <a href="action/delete_menu.php?id=<?= $menu["menu_id"] ?>">ลบ</a>
-</td>
+    <td><?= $menu["menu_id"] ?></td>
+    <td><?= $menu["menu_name"] ?></td>
+    <td><?= number_format($menu["menu_price"]) ?> ฿</td>
+    <td>
+        <!-- เรียกใช้คลาส .menu-thumb -->
+        <img
+            src="<?= $menu["menu_image"] ?>"
+            alt="<?= $menu["menu_name"] ?>"
+            class="menu-thumb"
+        >
+    </td>
+    <td>
+        <!-- เรียกใช้คลาส .type-badge -->
+        <span class="type-badge"><?= $menu["type_id"] ?></span>
+    </td>
+    <td>
+        <!-- แก้ไข และ ลบ เรียกใช้คลาสปุ่ม -->
+        <a href="edit_menu.php?id=<?= $menu["menu_id"] ?>" class="btn-action btn-edit">แก้ไข</a>
+        <a href="action/delete_menu.php?id=<?= $menu["menu_id"] ?>" class="btn-action btn-delete" onclick="return confirm('ต้องการลบเมนูนี้ใช่หรือไม่?');">ลบ</a>
+    </td>
 </tr>
 <?php
 }
 ?>
-
+</tbody>
 </table>
 
 </body>
