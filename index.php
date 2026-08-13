@@ -9,7 +9,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500&display=swap" rel="stylesheet">
     
     <style>
-        /* สไตล์มินิมอล คลีนๆ */
+        /* ตั้งค่าพื้นฐานให้ Footer อยู่ล่างสุดเสมอ (Sticky Footer) */
+        html {
+            height: 100%;
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
@@ -18,15 +22,20 @@
 
         body {
             font-family: 'Kanit', sans-serif;
-            background-color: #f8f9fa; /* สีพื้นหลังสว่างอมเทานิดๆ */
+            background-color: #f8f9fa;
             color: #333;
-            padding: 40px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
         
         /* กล่องคุมเนื้อหาให้อยู่ตรงกลาง */
         .container {
             max-width: 900px;
+            width: 100%;
             margin: 0 auto;
+            padding: 40px 20px;
+            flex: 1; /* ขยายเนื้อหาเพื่อดัน Footer ลงด้านล่าง */
         }
 
         /* ส่วนหัวเรื่องและปุ่ม */
@@ -43,7 +52,7 @@
             color: #2c2c2c;
         }
 
-        /* ปุ่มจัดการเมนู สไตล์คลีนๆ */
+        /* ปุ่มจัดการเมนู */
         .btn-manage {
             display: inline-block;
             background-color: #222;
@@ -60,12 +69,13 @@
             background-color: #444;
         }
 
-        /* กล่องครอบตาราง ทำแสงเงาบางๆ */
+        /* กล่องครอบตาราง */
         .table-wrapper {
             background: #ffffff;
             border-radius: 12px;
             overflow: hidden;
             box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+            border: 1px solid #eaeaea;
         }
 
         table {
@@ -114,10 +124,26 @@
         .type-badge {
             background: #f0f0f0;
             padding: 4px 12px;
-            border-radius: 20px; /* ทำให้ขอบมนแบบแคปซูล */
+            border-radius: 20px;
             font-size: 0.8rem;
             color: #555;
             display: inline-block;
+        }
+
+        /* ตกแต่ง Footer ด้านล่างสุด */
+        footer {
+            width: 100%;
+            padding: 20px 0;
+            text-align: center;
+            color: #888;
+            font-size: 0.85rem;
+            border-top: 1px solid #e0e0e0;
+            background-color: #ffffff;
+            margin-top: auto;
+        }
+
+        footer p {
+            margin: 0;
         }
     </style>
 </head>
@@ -178,9 +204,11 @@
             </table>
         </div>
     </div>
-    <!-- เพิ่ม Footer แสดงผลด้วย PHP -->
+
+    <!-- ส่วนแสดง Footer -->
     <footer>
         <p><?php echo "SUTHA KFC"; ?></p>
     </footer>
+
 </body>
 </html>
